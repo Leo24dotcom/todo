@@ -12,7 +12,9 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return const MaterialApp(
       home: Scaffold(
-        body: Center(
+        backgroundColor: Colors.black,
+        body: Padding(
+          padding: const EdgeInsets.all(16),
           child: TodoScreen(),
         ),
       ),

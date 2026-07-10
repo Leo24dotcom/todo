@@ -3,6 +3,8 @@ import 'package:todo/viewmodels/todo_view_model.dart';
 import 'package:todo/widgets/todo_card.dart';
 import 'package:todo/widgets/stats_row.dart';
 import 'package:todo/widgets/filter_chips.dart';
+import 'package:todo/widgets/add_todo_sheet.dart';
+import 'package:todo/widgets/filter_choice_chips.dart';
 
 class TodoScreen extends StatefulWidget{
   const TodoScreen({super.key});
@@ -33,11 +35,7 @@ class _TodoScreenState extends State<TodoScreen>{
           ),
         ),
         actions: [
-          IconButton(
-            icon: Icon(Icons.plus_one),
-            onPressed: (){
-              debugPrint('add later');
-            })
+          AddTaskPage(viewModel: viewModel,),
         ]
       ),
       body: ListenableBuilder(
@@ -53,7 +51,11 @@ class _TodoScreenState extends State<TodoScreen>{
     return Column(
       children: [
         statsCard(viewModel: viewModel),
-        filterChipList(viewModel: viewModel),
+        SizedBox(height: 10,),
+        FilterChipList(viewModel: viewModel),
+        SizedBox(height: 10),
+        FilterChoiceChips(viewModel: viewModel),
+        SizedBox(height: 10),
         Expanded(
           child: ListView.builder(
             itemCount: viewModel.filteredTodos.length,

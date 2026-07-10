@@ -10,7 +10,7 @@ class ViewModel extends ChangeNotifier{
   ViewModel({
     this.isLoading = false,
     required this._todos,
-    this.selectedFilter = "",
+    this.selectedFilter = "All",
   });
 
   Future <void> loadTodos() async {
@@ -30,12 +30,13 @@ class ViewModel extends ChangeNotifier{
   }
 
   void addTodo(String title, String priority){
-    _todos.add(TodoItem(id: '${todoList.length + 1}', title: title, priority: priority));
+    _todos.add(TodoItem(id: '${_todos.length + 1}', title: title, priority: priority));
+    notifyListeners();
   }
 
   void toggleTodo(String id){
     final index = _todos.indexWhere((todo) => todo.id == id);
-    _todos[index].isDone = !_todos[index].isDone;
+    _todos[index].isDone = !(_todos[index].isDone);
     notifyListeners();
   }
 
@@ -50,19 +51,7 @@ class ViewModel extends ChangeNotifier{
     notifyListeners();
   }
 
-   int get inCompletedLength {
-    int count = 0;
-    selectFilter('Completed');
-    count = filteredTodos.length;
-    selectFilter('All');
-    return count;
-  }
+   int get inCompletedLength => _todos.where((a) => a.isDone).length;
 
-    int get inProgressLength {
-    int count = 0;
-    selectFilter('In Progress');
-    count = filteredTodos.length;
-    selectFilter('All');
-    return count;
-  }
+    int get inProgressLength => _todos.where((a) => !a.isDone).length;
 }

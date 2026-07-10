@@ -41,12 +41,18 @@ class StatBox extends StatelessWidget{
         children: [
         Text(value.toString(),
         style: TextStyle(
-          color: Colors.white,
+          color: switch(this.title){
+            "Total" => Colors.white,
+            "In Progress" => Color(0xFFC8FF00),
+            'Completed' => Color(0xFF4CAF50),
+            _ => Colors.white,
+          },
           fontSize: 24,
+          fontWeight: FontWeight.bold,
         )),
         Text(title,
         style: TextStyle(
-          color: Colors.white
+          color: Colors.grey
         ))
       ],),
       );
